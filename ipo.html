@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafoli Professional - Laia Brú</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* RESET I FONT */
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body { font-family:'Inter', sans-serif; background:#f5f6fa; color:#333; line-height:1.6; overflow-x:hidden; }
+
+/* NAVBAR */
+nav {
+  position: sticky; top:0; width:100%; background: rgba(31,41,55,0.95);
+  backdrop-filter: blur(8px); z-index:1000; box-shadow:0 2px 12px rgba(0,0,0,0.2);
+  transition:0.3s ease;
+}
+nav.sticky { background: rgba(31,41,55,1); box-shadow:0 4px 15px rgba(0,0,0,0.25); }
+nav ul { display:flex; justify-content:center; list-style:none; padding:15px 20px; flex-wrap:wrap; }
+nav ul li { margin:0 20px; }
+nav ul li a { color:#fff; font-weight:500; padding:8px 14px; border-radius:6px; transition:0.3s ease; text-decoration:none; }
+nav ul li a.active, nav ul li a:hover { background:#3b82f6; }
+
+/* HEADER */
+header {
+  height:500px;
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+             url('https://images.unsplash.com/photo-1581092795360-71f8be7d9b41?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#fff;
+}
+header h1 { font-size:3rem; font-weight:700; margin-bottom:15px; animation:fadeInDown 1.5s ease forwards; }
+header p { font-size:1.4rem; max-width:600px; margin-bottom:25px; animation:fadeInDown 1.8s ease forwards; }
+.btn-cta { padding:14px 28px; background:#3b82f6; color:#fff; font-weight:600; border-radius:10px; text-decoration:none;
+           box-shadow:0 4px 12px rgba(0,0,0,0.15); transition:0.3s ease, transform 0.2s ease; animation:fadeInDown 2s ease forwards; }
+.btn-cta:hover { background:#2563eb; transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.2); }
+
+/* ANIMACIONS */
+@keyframes fadeInDown {
+  0% { opacity:0; transform:translateY(-30px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+
+/* MAIN */
+main { max-width:1000px; margin:0 auto; padding:60px 20px; }
+
+/* SECCIONS */
+.section {
+  background:#fff; border-radius:15px; padding:50px 30px;
+  margin-bottom:50px; box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  opacity:0; transform:translateY(30px); transition:0.8s ease;
+  scroll-margin-top:100px;
+}
+.section.show { opacity:1; transform:translateY(0); }
+.section h2 { font-size:2.2rem; margin-bottom:25px; border-bottom:3px solid #e5e7eb; padding-bottom:12px; }
+
+/* CARDS */
+.cards { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; }
+.card {
+  background:#fff; flex:1 1 calc(50% - 20px); padding:25px; border-radius:15px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08); display:flex; flex-direction:column;
+  transition:0.4s ease, transform 0.3s ease;
+}
+.card i { font-size:1.8rem; color:#3b82f6; margin-bottom:10px; }
+.card:hover { transform:translateY(-6px) rotateY(3deg); box-shadow:0 12px 30px rgba(0,0,0,0.15); }
+
+/* CURRICULUM */
+.cv img { max-width:100%; border-radius:15px; margin-top:20px; box-shadow:0 6px 20px rgba(0,0,0,0.12); }
+.btn-cv { display:inline-block; margin-top:15px; padding:12px 25px; background:#3b82f6; color:#fff; font-weight:600; border-radius:10px; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s ease, transform 0.2s ease; }
+.btn-cv:hover { background:#2563eb; transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.2); }
+
+/* FOOTER */
+footer { background:#1f2937; color:#fff; text-align:center; padding:30px 20px; font-size:0.95rem; }
+footer a { color:#3b82f6; margin:0 10px; transition:0.3s; text-decoration:none; }
+footer a:hover { color:#2563eb; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header h1 { font-size:2rem; }
+  header p { font-size:1rem; }
+  .section { padding:35px; }
+  .section h2 { font-size:1.6rem; }
+  nav ul { flex-direction:column; }
+  nav ul li { margin:10px 0; }
+  .cards { flex-direction:column; }
+  .card { flex:1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <ul>
+    <li><a href="#sobre-mi">Sobre mi</a></li>
+    <li><a href="#tasques">Tasques</a></li>
+    <li><a href="#competencies">Competències</a></li>
+    <li><a href="#curriculum">Currículum</a></li>
+    <li><a href="#bloc-b">Bloc B</a></li>
+    <li><a href="#bloc-c">Bloc C</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Laia Brú</h1>
+  <p>Tècnica en Manteniment de Sistemes Informàtics. Especialitzada en suport tècnic, hardware i software per a empreses i particulars.</p>
+  <a href="#sobre-mi" class="btn-cta">Coneix-me</a>
+</header>
+
+<main>
+  <!-- SOBRE MI -->
+  <div id="sobre-mi" class="section">
+    <h2>Sobre mi</h2>
+    <p>Hola, sóc Laia i he escollit ser tècnica en manteniment de sistemes informàtics perquè m’apassiona la tecnologia i resoldre problemes. Trobo motivador ajudar a que els ordinadors i sistemes funcionin correctament tant per a usuaris particulars com per a empreses.</p>
+    <p>A més, crec que aquest perfil ofereix moltes oportunitats laborals i possibilita seguir aprenent i especialitzant-me en diferents àrees de la informàtica. M’agrada combinar el treball tècnic amb l’atenció a les persones que necessiten suport.</p>
+  </div>
+
+  <!-- TASQUES -->
+  <div id="tasques" class="section">
+    <h2>Tasques Principals</h2>
+    <div class="cards">
+      <div class="card"><i class="fas fa-check-circle"></i>Instal·lar i configurar programari i hardware en ordinadors i servidors.</div>
+      <div class="card"><i class="fas fa-check-circle"></i>Detectar i solucionar incidències en sistemes monousuari i multiusuari.</div>
+      <div class="card"><i class="fas fa-check-circle"></i>Mantenir els sistemes operatius i aplicacions actualitzats.</div>
+      <div class="card"><i class="fas fa-check-circle"></i>Garantir la seguretat de la informació i realitzar còpies de seguretat.</div>
+      <div class="card"><i class="fas fa-check-circle"></i>Donar suport tècnic als usuaris explicant els problemes i com resoldre’ls.</div>
+      <div class="card"><i class="fas fa-check-circle"></i>Comprovar que els perifèrics i la xarxa funcionin correctament.</div>
+      <div class="card"><i class="fas fa-check-circle"></i>Documentar totes les incidències i processos de manteniment.</div>
+    </div>
+  </div>
+
+  <!-- COMPETÈNCIES -->
+  <div id="competencies" class="section">
+    <h2>Competències</h2>
+    <div class="cards">
+      <div class="card"><i class="fas fa-cogs"></i><strong>Tècniques:</strong> Coneixements d’hardware, sistemes operatius, xarxes i seguretat informàtica.</div>
+      <div class="card"><i class="fas fa-tasks"></i><strong>Organitzatives:</strong> Capacitat de planificar i prioritzar tasques de manteniment.</div>
+      <div class="card"><i class="fas fa-lightbulb"></i><strong>Resolució de problemes:</strong> Diagnosticar i solucionar incidències ràpidament.</div>
+      <div class="card"><i class="fas fa-comments"></i><strong>Comunicatives:</strong> Explicar problemes tècnics a usuaris amb poc coneixement informàtic.</div>
+      <div class="card"><i class="fas fa-users"></i><strong>Treball en equip:</strong> Col·laborar amb altres tècnics i departaments.</div>
+      <div class="card"><i class="fas fa-graduation-cap"></i><strong>Aprenentatge continu:</strong> Interès per actualitzar-se amb noves tecnologies.</div>
+    </div>
+  </div>
+
+  <!-- CURRICULUM -->
+  <div id="curriculum" class="section cv">
+    <h2>Currículum</h2>
+    <p>Aquí tens la meva formació, experiència i competències resumides:</p>
+    <img src="Captura de pantalla de 2026-01-26 11-14-11.png" alt="Currículum de Laia">
+    <br>
+    <a href="Captura de pantalla de 2026-01-26 11-14-11.png" download class="btn-cv"><i class="fas fa-download"></i> Descarrega el CV</a>
+  </div>
+
+  <!-- BLOC B -->
+  <div id="bloc-b" class="section">
+    <h2>Bloc B - Cerca d’ofertes de treball</h2>
+    <p>He buscat 5 ofertes de feina relacionades amb la sortida professional que vaig triar, Tècnic/a en Manteniment de Sistemes Informàtics.</p>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <strong>1) Tècnic/a – ILERTEC (Lleida)</strong>
+        <p><strong>Requisits:</strong> Experiència en suport i manteniment de sistemes, títol d’informàtica o similar.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <strong>2) Tècnic/a Junior – Transport Sanitari (Barcelona)</strong>
+        <p><strong>Requisits:</strong> Cicle formatiu o grau mitjà/superior en informàtica, experiència mínima.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <strong>3) Tècnic/a – Petita empresa (Vallès Oriental)</strong>
+        <p><strong>Requisits:</strong> Formació en informàtica, coneixement de sistemes i xarxes.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <strong>4) Tècnic/a Xarxes – Ajuntament (Vallès Oriental)</strong>
+        <p><strong>Requisits:</strong> CFGM SMX, inscrit/da en garantia juvenil SOC.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <strong>5) Tècnic/a IT – Suport (Barcelona)</strong>
+        <p><strong>Requisits:</strong> Experiència prèvia en suport tècnic informàtic.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOC C -->
+  <div id="bloc-c" class="section">
+    <h2>Bloc C - Fitxa IPO</h2>
+    <p>Itinerari formatiu per aconseguir la feina escollida:</p>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-graduation-cap"></i>
+        <strong>Estudis mínims recomanats</strong>
+        <p>CFGM Sistemes Microinformàtics i Xarxes (SMX) – 2 anys, 2.000 hores lectives i pràctiques.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-graduation-cap"></i>
+        <strong>Estudis posteriors</strong>
+        <p>CFGS: Administració de Sistemes (ASIX), Desenvolupament Aplicacions (DAM).</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-certificate"></i>
+        <strong>Formacions complementàries</strong>
+        <p>Cursos o certificacions de Cisco, Microsoft o Linux i anglès tècnic.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <strong>Aplicació laboral</strong>
+        <p>Treballar en empreses del sector informàtic, botigues de reparació o departaments IT fent manteniment, instal·lació i suport.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Laia Brú. Tots els drets reservats.
+  <br>
+  <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+  <a href="mailto:laia@example.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+</footer>
+
+<script>
+/* Intersection Observer per scroll animat i Navbar sticky */
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('show');
+  });
+},{ threshold: 0.15 });
+sections.forEach(sec => observer.observe(sec));
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 50) navbar.classList.add('sticky');
+  else navbar.classList.remove('sticky');
+
+  const scrollPos = window.scrollY + 160;
+  document.querySelectorAll('nav ul li a').forEach(link=>{
+    const target = document.querySelector(link.getAttribute('href'));
+    if(target.offsetTop <= scrollPos && target.offsetTop + target.offsetHeight > scrollPos){
+      link.classList.add('active');
+    } else { link.classList.remove('active'); }
+  });
+});
+</script>
+
+</body>
+</html>
